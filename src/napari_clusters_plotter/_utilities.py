@@ -8,12 +8,12 @@ _selectable_layers = [Labels, Points, Shapes]
 
 def _get_unique_values(layer: Image | Labels) -> np.ndarray:
     """
-    Get unique values from a numpy or dask array.
+    Get unique values from a layer's array-like data.
 
     Parameters
     ----------
-    array : np.ndarray or dask.array.Array
-        Input array from which to extract unique values.
+    layer : Image or Labels
+        Layer from which to extract unique values.
 
     Returns
     -------
@@ -28,6 +28,8 @@ def _get_unique_values(layer: Image | Labels) -> np.ndarray:
         unique_values = np.unique(data)
     elif isinstance(data, da.Array):
         unique_values = da.unique(data).compute()
+    else:
+        unique_values = np.unique(np.asarray(data))
 
     return unique_values
 
